@@ -1,0 +1,10 @@
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Runner has no external deps; Node 20 provides fetch.
+COPY scripts/live-cron-runner.js ./live-cron-runner.js
+
+ENV INTERVAL_MS=4000
+
+CMD ["node", "live-cron-runner.js"]
